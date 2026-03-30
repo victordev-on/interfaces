@@ -9,13 +9,15 @@ public class RentalService {
     private Double pricePerHour;
     private Double pricePerDay;
 
-     private BrasilTaxService brasilTaxService;
-    public RentalService() {}
+    private TaxService TaxService;
 
-    public RentalService(Double pricePerHour, Double pricePerDay, BrasilTaxService brasilTaxService) {
+    public RentalService() {
+    }
+
+    public RentalService(Double pricePerHour, Double pricePerDay, TaxService TaxService) {
         this.pricePerHour = pricePerHour;
         this.pricePerDay = pricePerDay;
-        this.brasilTaxService = brasilTaxService;
+        this.TaxService = TaxService;
     }
 
     public Double getPricePerHour() {
@@ -34,16 +36,16 @@ public class RentalService {
         this.pricePerDay = pricePerDay;
     }
 
-    public void processInvoice(CarRental carRental){
-       double minutes = Duration.between(carRental.getStart(),carRental.getFinish()).toMinutes();
-       double hours = minutes / 60;
-       double basicPayment;
-       if (hours <= 12.0){
-           basicPayment = pricePerHour * Math.ceil(hours);
-       }else {
-           basicPayment = pricePerDay * Math.ceil(hours / 24);
-       }
-       double taxService = brasilTaxService.tax(basicPayment);
-       carRental.setInvoice(new Invoice(basicPayment,taxService));
+    public void processInvoice(CarRental carRental) {
+        double minutes = Duration.between(carRental.getStart(), carRental.getFinish()).toMinutes();
+        double hours = minutes / 60;
+        double basicPayment;
+        if (hours <= 12.0) {
+            basicPayment = pricePerHour * Math.ceil(hours);
+        } else {
+            basicPayment = pricePerDay * Math.ceil(hours / 24);
+        }
+        double taxService = TaxService.tax(basicPayment);
+        carRental.setInvoice(new Invoice(basicPayment, taxService));
     }
 }

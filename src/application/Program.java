@@ -19,35 +19,34 @@ public class Program {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         try {
             Scanner sc = new Scanner(System.in);
-            System.out.println("Entre com os dados do aluguel");
-            System.out.println("Modelo do carro: ");
+            System.out.println("Enter the rental details:");
+            System.out.println("Car model: ");
             String model = sc.nextLine();
-            System.out.println("Retirada (dd/MM/yyyy HH:mm)");
+            System.out.println("WithDrawal (dd/MM/yyyy HH:mm)");
             LocalDateTime start = LocalDateTime.parse(sc.nextLine(), fmt);
-            System.out.println("Retorno (dd/MM/yyyy HH:mm)");
+            System.out.println("Return (dd/MM/yyyy HH:mm)");
             LocalDateTime finish = LocalDateTime.parse(sc.nextLine(), fmt);
-            CarRental cr = new CarRental(start,finish, new Vehicle(model));
+            CarRental cr = new CarRental(start, finish, new Vehicle(model));
 
 
-            System.out.print("Entre com preço por hora: ");
+            System.out.print("Enter the hourly rate ");
             double pricePerHour = sc.nextDouble();
             sc.nextLine();
-            System.out.print("Entre com preço por dia: ");
-            double pricePerDay= sc.nextDouble();
+            System.out.print("Enter the price per day ");
+            double pricePerDay = sc.nextDouble();
             sc.nextLine();
 
-            RentalService service = new RentalService(pricePerHour,pricePerDay,new BrasilTaxService());
+            RentalService service = new RentalService(pricePerHour, pricePerDay, new BrasilTaxService());
             service.processInvoice(cr);
 
-            System.out.print("FATURA: ");
-            System.out.println("Pagamento basico:" + cr.getInvoice().getBasicPayment());
-            System.out.println("imposto: " + cr.getInvoice().getTax());
-            System.out.println("Pagamento total: " + cr.getInvoice().getTotalPayment());
+            System.out.print("INVOICE: ");
+            System.out.println("Basic payment:" + cr.getInvoice().getBasicPayment());
+            System.out.println("Tax: " + cr.getInvoice().getTax());
+            System.out.println("Full payment: " + cr.getInvoice().getTotalPayment());
             sc.close();
         } catch (DateTimeParseException e) {
-          System.out.println("Voce digitou algo incompativel com o formato da Data....");
+            System.out.println("You typed something incompatible with the date and time format");
         }
-
 
 
     }
